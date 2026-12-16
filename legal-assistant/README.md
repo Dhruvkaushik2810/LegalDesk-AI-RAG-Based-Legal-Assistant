@@ -1,0 +1,6 @@
+# LegalDesk AI
+Local Django RAG prototype. Python 3.11 or 3.12 recommended. Copy `.env.example` to `.env`, set GROQ_API_KEY, then double-click start.bat on Windows. Open http://127.0.0.1:8000, register, upload a text PDF, ask a question. Internet required for Groq. If default model is unavailable, set GROQ_MODEL to a supported chat model in your Groq account.
+
+Manual setup: python -m venv .venv; activate the environment; pip install -r requirements.txt; python manage.py makemigrations workspace; python manage.py migrate; python manage.py runserver.
+
+RAG: pypdf extracts page text; overlapping 200-word chunks stored in SQLite; TF-IDF sparse vectors and cosine similarity retrieve up to six excerpts; Groq generates grounded answers. Lexical retrieval may miss synonyms or translations. No OCR or independent legal database. Each question searches all PDFs owned by the logged-in user. Chat history is saved but questions are independent. Original PDF bytes are not retained. Deleting a document removes its chunks, not past answers; clear history separately. Relevant excerpts and questions go to Groq. Use non-sensitive documents. This is a local prototype, not production hosting: add HTTPS, secure deployment settings, upload/rate quotas, retention policies and security review before public use. Legal information only, not professional advice.
